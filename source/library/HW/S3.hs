@@ -18,7 +18,7 @@ import qualified System.Random as Random
 
 upload :: LazyByteString.ByteString -> IO ()
 upload body = do
-  env <- Aws.newEnv Aws.Discover
+  env <- Aws.newEnv Aws.discover
   objectKey <- makeObjectKey
   Monad.void
     . Aws.runResourceT
