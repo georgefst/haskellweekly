@@ -4,7 +4,6 @@ module HW.Template.SurveyComplete
 where
 
 import qualified HW.Template.Base as Base
-import qualified HW.Template.Newsletter as Newsletter
 import qualified HW.Type.BaseUrl as BaseUrl
 import qualified HW.Type.Number as Number
 import qualified HW.Type.Route as Route
@@ -12,7 +11,7 @@ import qualified Lucid as Html
 
 template :: BaseUrl.BaseUrl -> Html.Html ()
 template baseUrl =
-  Base.template baseUrl "2022 Survey :: Haskell Weekly" mempty $ do
+  Base.template "2022 Survey :: Haskell Weekly" mempty $ do
     Html.h2_ [Html.class_ "f2 mv3 tracked-tight"] "2022 Survey"
     case Number.fromNatural 2022 of
       Left _ -> pure ()
@@ -29,4 +28,3 @@ template baseUrl =
     Html.p_ $ do
       "If you would like to be notified when the survey results are "
       "available, consider signing up for the Haskell Weekly newsletter."
-    Newsletter.callToAction baseUrl

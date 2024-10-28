@@ -73,39 +73,16 @@ library
   hs-source-dirs: source/library
   other-modules:
     HW.Application
-    HW.Episodes
-    HW.Handler.Advertising
     HW.Handler.Common
-    HW.Handler.Episode
-    HW.Handler.HealthCheck
-    HW.Handler.Index
-    HW.Handler.Issue
-    HW.Handler.Newsletter
-    HW.Handler.NewsletterFeed
-    HW.Handler.Podcast
-    HW.Handler.PodcastFeed
     HW.Handler.Redirect
-    HW.Handler.Robots
-    HW.Handler.Search
-    HW.Handler.Sitemap
     HW.Handler.Survey
     HW.Handler.SurveyComplete
-    HW.Issues
     HW.Main
-    HW.Markdown
     HW.Middleware
     HW.S3
     HW.Server
-    HW.Template.Advertising
     HW.Template.Base
     HW.Template.Common
-    HW.Template.Episode
-    HW.Template.Index
-    HW.Template.Issue
-    HW.Template.Newsletter
-    HW.Template.NewsletterFeed
-    HW.Template.Podcast
-    HW.Template.PodcastFeed
     HW.Template.Survey2017
     HW.Template.Survey2018
     HW.Template.Survey2019
@@ -114,23 +91,12 @@ library
     HW.Template.Survey2022
     HW.Template.SurveyComplete
     HW.Type.App
-    HW.Type.Article
-    HW.Type.Articles
     HW.Type.BaseUrl
-    HW.Type.Caption
     HW.Type.Config
-    HW.Type.Date
-    HW.Type.Duration
-    HW.Type.Episode
-    HW.Type.Guid
-    HW.Type.Issue
     HW.Type.Number
     HW.Type.Redirect
     HW.Type.Route
-    HW.Type.Size
     HW.Type.State
-    HW.Type.Summary
-    HW.Type.Title
     Paths_haskellweekly
 
 executable haskellweekly

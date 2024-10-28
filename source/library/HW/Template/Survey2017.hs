@@ -4,12 +4,11 @@ module HW.Template.Survey2017
 where
 
 import qualified HW.Template.Base as Base
-import qualified HW.Type.BaseUrl as BaseUrl
 import qualified Lucid as Html
 
-template :: BaseUrl.BaseUrl -> Html.Html ()
-template baseUrl =
-  Base.template baseUrl "2017 Survey :: Haskell Weekly" mempty $ do
+template :: Html.Html ()
+template =
+  Base.template "2017 Survey :: Haskell Weekly" mempty $ do
     Html.h2_ [Html.class_ "f2 mv3 tracked-tight"] "2017 Survey"
     Html.p_ $ do
       "Thank you for your submissions! "

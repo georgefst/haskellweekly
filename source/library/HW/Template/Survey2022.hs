@@ -1,6 +1,5 @@
 module HW.Template.Survey2022
-  ( callToAction,
-    template,
+  ( template,
   )
 where
 
@@ -8,15 +7,12 @@ import qualified Control.Monad as Monad
 import qualified Data.String as String
 import qualified Data.Text as Text
 import qualified HW.Template.Base as Base
-import qualified HW.Type.BaseUrl as BaseUrl
-import qualified HW.Type.Number as Number
-import qualified HW.Type.Route as Route
 import qualified Lucid as H
 import qualified Lucid as Html
 
-template :: BaseUrl.BaseUrl -> Html.Html ()
-template baseUrl =
-  Base.template baseUrl "2022 Survey :: Haskell Weekly" mempty $ do
+template :: Html.Html ()
+template =
+  Base.template "2022 Survey :: Haskell Weekly" mempty $ do
     Html.h2_ [Html.class_ "f2 mv3 tracked-tight"] "2022 Survey"
     H.div_ $ do
       H.p_ $ do
@@ -1136,16 +1132,3 @@ renderQuestion s (q, question) = H.li_ [H.id_ $ "section-" <> genericShow s <> "
     FreeResponse -> H.textarea_ [H.class_ "db h4 mv3 w-100", H.name_ name] ""
   let t = name <> "-time"
   H.input_ [H.id_ t, H.name_ t, H.type_ "hidden"]
-
-callToAction :: BaseUrl.BaseUrl -> Html.Html ()
-callToAction baseUrl = case Number.fromNatural 2022 of
-  Left _ -> pure ()
-  Right year -> Html.div_
-    [ Html.class_ "ba b--green bg-washed-green center mw6 pa3 tc"
-    ]
-    . Html.p_ [Html.class_ "mv0"]
-    $ do
-      "Please take a few minutes to fill out the "
-      Html.a_ [Html.href_ . Route.toText baseUrl $ Route.Survey year] $ do
-        "2022 State of Haskell Survey"
-      ". Thanks, and be sure to tell your friends!"
